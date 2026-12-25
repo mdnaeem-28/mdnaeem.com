@@ -10,7 +10,7 @@ RewriteRule ^(.*)$ https://mdnaeem.com/$1 [R=301,L]
 <IfModule mod_headers.c>
 Header set X-Content-Type-Options "nosniff"
 Header set Referrer-Policy "strict-origin-when-cross-origin"
-<FilesMatch "\.(webp|png|jpg|woff2)$">
+<FilesMatch "\.(webp|png|jpg|woff2|mp4)$">
 Header set Cache-Control "public, max-age=2592000"
 </FilesMatch>
 <FilesMatch "\.html$">
