@@ -4,6 +4,9 @@ Options -Indexes
 RedirectMatch 404 /\.git
 <IfModule mod_rewrite.c>
 RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^(.*)$ https://mdnaeem.com/$1 [R=301,L]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^(.*)$ https://mdnaeem.com/$1 [R=301,L]
 </IfModule>
