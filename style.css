@@ -121,7 +121,7 @@ body:has(.hero)::before { content: ""; position: absolute; inset: 0 0 auto; heig
 .does { margin-top: 20px; font-size: 20px; font-weight: 500; }
 .hero h1 { margin-top: 12px; font-size: clamp(38px, 6vw, 80px); line-height: 1.14; text-wrap: balance; } .hero h1 > span { display: block; } .hero h1 b { color: #93c5fd; }
 .ais { display: inline-flex; vertical-align: .07em; margin: 0 .04em; } .ai { display: grid; place-items: center; width: .82em; height: .82em; border-radius: 50%; box-shadow: 0 0 0 3px #0a1a45; } .ai + .ai { margin-left: -.16em; } .ai .logo { width: .46em; height: .46em; margin: 0; }
-.ai.claude { background: #d97757; color: #fff; } .ai.meta { background: #fff; color: #0866ff; } .ai.gemini { background: #0b0b0d; color: #8ab4f8; }
+.ai.claude { background: #d97757; color: #fff; } .ai.codex, .ai.antigravity { background: #fff; } .ai img.logo { width: .56em; height: .56em; border-radius: 0; }
 .fact { display: inline-block; margin-top: 20px; padding: 7px 18px; border: 1px solid rgb(255 255 255 / .22); border-radius: 999px; background: rgb(5 6 10 / .72); font-size: 16px; line-height: 1.4; }
 .hero .actions { justify-content: center; margin-top: 20px; }
 
@@ -201,7 +201,7 @@ body:has(.hero)::before { content: ""; position: absolute; inset: 0 0 auto; heig
 .why li { display: grid; grid-row: span 3; grid-template-rows: subgrid; gap: 10px; padding-top: var(--s3); border-top: 2px solid var(--action); } .why h3 { font-size: 24px; } .why li > p:not(.proof) { color: var(--text-secondary); }
 .proof { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; } .proof > .logo { flex: none; width: 20px; height: 20px; margin-top: 4px; color: var(--action); stroke-width: 2.4; }
 
-.uses { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); margin-bottom: var(--s4); font-weight: 500; } .uses li { display: inline-flex; align-items: center; gap: 10px; } .uses .logo { width: 22px; height: 22px; }
+.uses { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); margin-bottom: var(--s4); font-weight: 500; } .uses li { display: inline-flex; align-items: center; gap: 10px; } .uses .logo { width: 24px; height: 24px; margin: 0; border-radius: 0; }
 .flow { list-style: none; margin: 0; padding: 0; } .flow li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 5fr) minmax(0, 5fr); gap: var(--s2) var(--s4); padding: var(--s3) 0; border-top: 1px solid var(--border); }
 .flow p + p { margin-top: 2px; } .flow div:last-child p:last-child { font-weight: 500; } .mine { color: var(--action); }
 .outs { margin-top: var(--s3); padding: var(--s4); border-radius: var(--radius-l); background: var(--bg-subtle); } .outs ul { list-style: none; padding: 0; margin-top: var(--s3); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3) var(--s4); }
