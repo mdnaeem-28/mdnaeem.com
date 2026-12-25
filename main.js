@@ -9,3 +9,12 @@ if (navigator.clipboard) document.querySelectorAll('.copy').forEach(b => {
     clearTimeout(timer); timer = setTimeout(() => { label.textContent = first; }, 2500);
   });
 });
+
+/* The moving projects. They start still for people who turned motion off, and one button starts or stops them. */
+const strip = document.querySelector('.strip');
+if (strip) {
+  const b = strip.querySelector('.move'), set = still => { strip.classList.toggle('still', still); strip.classList.toggle('go', !still); };
+  set(matchMedia('(prefers-reduced-motion: reduce)').matches);
+  b.hidden = false;
+  b.addEventListener('click', () => set(!strip.classList.contains('still')));
+}
