@@ -8,7 +8,7 @@
     const arts = all('.art'), nums = all('.numbers strong').filter(n => /^\d+$/.test(n.textContent));
     const low = e => e.getBoundingClientRect().top > innerHeight * .95;
     const rise = all('.section > h2, .section-intro, .head-row, .shape, .team, .why li, .uses, .flow li, .outs, .services > div, .pairs tbody tr, .cat, .tool, .posts > li, .panel, .resume .row, .about-top + .sheet .row').filter(low);
-    const count = n => { const end = +n.textContent, t0 = performance.now(), step = t => { const k = Math.min((t - t0) / 900, 1); n.textContent = Math.round(end * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); }; n.style.minWidth = n.offsetWidth + 'px'; requestAnimationFrame(step); };
+    const count = n => { const end = +n.textContent, t0 = performance.now(), step = t => { const k = Math.min((t - t0) / 900, 1); n.textContent = Math.round(end * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
     const io = new IntersectionObserver(list => {
       let i = 0;
       for (const x of list) if (x.isIntersecting) {
@@ -25,6 +25,22 @@
   };
   reveal(); addEventListener('motion', () => { calm = false; reveal(); }, { once: true });
   if (!mouse) return;
+
+  /* A mouse wheel jumps about 100 px at a time. This turns the jumps into one soft glide. Touchpads, keys and the scroll bar stay as they are. */
+  (() => {
+    let to = 0, at = 0, on = false, last = 0;
+    const room = (e, d) => { for (; e && e !== document.body && e !== document.documentElement; e = e.parentElement) if (e.scrollHeight > e.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(e).overflowY) && (d > 0 ? e.scrollTop + e.clientHeight < e.scrollHeight - 1 : e.scrollTop > 0)) return true; return false; };
+    const step = t => { if (!on) return; const dt = Math.min(48, Math.max(1, t - last)); last = t; at += (to - at) * (1 - Math.exp(-dt / 105)); if (Math.abs(to - at) < .4) { at = to; on = false; } scrollTo({ top: at, behavior: 'instant' }); if (on) requestAnimationFrame(step); };
+    addEventListener('wheel', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || document.querySelector('dialog[open]')) return;
+      const d = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? innerHeight : 1);
+      if (!on && Math.abs(d) < 40 || room(e.target, d)) return;
+      e.preventDefault(); if (!on) at = to = scrollY;
+      to = Math.min(document.documentElement.scrollHeight - innerHeight, Math.max(0, to + d));
+      if (!on) { on = true; last = performance.now(); requestAnimationFrame(step); }
+    }, { passive: false });
+    for (const k of ['pointerdown', 'keydown', 'hashchange', 'resize']) addEventListener(k, () => { on = false; }, { passive: true });
+  })();
 
   /* 2. Letters change colour around the mouse. White letters turn blue, blue letters turn white and grey letters turn white. */
   const TEXT = 'main h1, main h2, main h3, main h4, main h5, .panel h2, .numbers strong, .does, main p, .panel > p, main dd, main td';

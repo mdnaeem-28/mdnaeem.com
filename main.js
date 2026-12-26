@@ -1,8 +1,5 @@
-/* Movement. Many computers have animations turned off in the system. Those visitors get a still page and one Play button that turns all movement on. The choice is kept in the browser. */
-const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const kept = v => { try { if (v === undefined) return localStorage.getItem('motion'); localStorage.setItem('motion', v); } catch { return null; } };
-document.documentElement.classList.toggle('motion', !still || kept() === 'on');
-
+/* Movement is always on, also when animations are turned off in the system. Naeem decided this on 2026-12-26: nobody presses a Play button. */
+document.documentElement.classList.add('motion');
 /* Copy buttons for the phone number and the email address. They stay hidden when the browser cannot copy. */
 if (navigator.clipboard) document.querySelectorAll('.copy').forEach(b => {
   const label = b.querySelector('span'), first = label.textContent;
@@ -15,14 +12,12 @@ if (navigator.clipboard) document.querySelectorAll('.copy').forEach(b => {
   });
 });
 
-/* The moving projects and certificates. They start still for people who turned motion off, and one button starts or stops them. */
-for (const strip of document.querySelectorAll('.strip')) {
-  const b = strip.querySelector('.move'), set = still => { strip.classList.toggle('still', still); strip.classList.toggle('go', !still); };
-  set(!document.documentElement.classList.contains('motion')); addEventListener('motion', () => set(false));
-  b.hidden = false;
-  b.addEventListener('click', () => {
-    const play = strip.classList.contains('still'); set(!play);
-    if (still) kept(play ? 'on' : 'off');
-    if (play && !document.documentElement.classList.contains('motion')) { document.documentElement.classList.add('motion'); dispatchEvent(new Event('motion')); }
-  });
+/* The moving rows never stop by themselves. They slow down softly under the mouse so that a card can be clicked, and they stop while the keyboard is on a card. */
+for (const rows of document.querySelectorAll('.strip .rows')) {
+  let want = 1, now = 1, on = false;
+  const moves = () => rows.getAnimations({ subtree: true }).filter(a => a.animationName === 'slide');
+  const ease = () => { now += (want - now) * .07; if (Math.abs(want - now) < .01) now = want; moves().forEach(a => { a.playbackRate = now; }); if (now !== want) requestAnimationFrame(ease); else on = false; };
+  const go = v => { want = v; if (!on) { on = true; requestAnimationFrame(ease); } };
+  rows.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') go(.18); });
+  rows.addEventListener('pointerleave', () => go(1));
 }
