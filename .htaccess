@@ -2,6 +2,10 @@ ErrorDocument 404 /404.html
 DirectoryIndex index.html
 Options -Indexes
 RedirectMatch 404 /\.git
+RedirectMatch 404 \.php$
+RedirectMatch 301 ^/(services|home)/?$ https://mdnaeem.com/
+RedirectMatch 301 ^/tutorial/?$ https://mdnaeem.com/videos/
+RedirectMatch 301 ^/contact/?$ https://mdnaeem.com/#contact
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteCond %{HTTPS} off
@@ -13,6 +17,9 @@ RewriteRule ^(.*)$ https://mdnaeem.com/$1 [R=301,L]
 <IfModule mod_headers.c>
 Header set X-Content-Type-Options "nosniff"
 Header set Referrer-Policy "strict-origin-when-cross-origin"
+Header set Strict-Transport-Security "max-age=31536000"
+Header set X-Frame-Options "SAMEORIGIN"
+Header set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
 <FilesMatch "\.(webp|png|jpg|woff2|mp4)$">
 Header set Cache-Control "public, max-age=2592000"
 </FilesMatch>
@@ -20,6 +27,7 @@ Header set Cache-Control "public, max-age=2592000"
 Header set X-Robots-Tag "noindex"
 </Files>
 <FilesMatch "\.html$">
+Header set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'self'; upgrade-insecure-requests"
 Header set Cache-Control "no-cache"
 </FilesMatch>
 </IfModule>
