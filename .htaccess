@@ -2,17 +2,20 @@ ErrorDocument 404 /404.html
 DirectoryIndex index.html
 Options -Indexes
 RedirectMatch 404 /\.git
-RedirectMatch 404 \.php$
 RedirectMatch 301 ^/(services|home)/?$ https://mdnaeem.com/
 RedirectMatch 301 ^/tutorial/?$ https://mdnaeem.com/videos/
 RedirectMatch 301 ^/contact/?$ https://mdnaeem.com/#contact
 <IfModule mod_rewrite.c>
 RewriteEngine On
+# No PHP file opens by its own address. Only /mcp runs one, from the agent-support folder that lives on the server.
+RewriteCond %{THE_REQUEST} "\s/+[^?\ ]*\.php(?:[?\ /]|$)" [NC]
+RewriteRule \.php$ - [R=404,L]
 RewriteCond %{HTTPS} off
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^(.*)$ https://mdnaeem.com/$1 [R=301,L]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^(.*)$ https://mdnaeem.com/$1 [R=301,L]
+RewriteRule ^mcp/?$ agent-support/mcp.php [END]
 RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
 RewriteCond %{REQUEST_FILENAME}index.md -f
 RewriteRule ^(.*/)?$ $1index.md [L]

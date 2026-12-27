@@ -25,6 +25,11 @@ Open to full-time work. Email: mnaeem.ui3@gmail.com. Phone and WhatsApp: +880 17
 - [Problems Are the Seeds of Growth, an article by Md Naeem](https://mdnaeem.com/blog/problems-are-the-seeds-of-growth/index.md): Every business starts as one small problem. Each solution brings the next problem with it.
 - [The Cost of Waiting in Public Healthcare in Bangladesh](https://mdnaeem.com/blog/the-cost-of-waiting-why-complaints/index.md): I stood in a hospital queue for hours while I was sick. This is where my hospital project began.
 
+## Agent access
+
+- [Terms and content policy](https://mdnaeem.com/terms/)
+- [MCP server card](https://mdnaeem.com/.well-known/mcp/server-card.json): read only, one tool that lists the public pages
+
 ## Profiles
 
 - [LinkedIn](https://www.linkedin.com/in/mdnaeem28)
