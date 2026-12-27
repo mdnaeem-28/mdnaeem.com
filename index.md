@@ -205,6 +205,8 @@ A working version you can open on your phone before anyone builds the real produ
 
 AI agents are part of my work every day. They draft, build and check. I talk to people and make the decisions.
 
+[See the agent skills I made](https://mdnaeem.com/skills/)
+
 - Claude Code
 - Codex
 - Antigravity
@@ -274,8 +276,6 @@ They had nothing to do with the problem. Some questions also came twice.
 #### Too many colours
 
 We kept few colours, large type and short text for senior citizens.
-
-[See the agent skills I made](https://mdnaeem.com/skills/)
 
 ## Design videos
 

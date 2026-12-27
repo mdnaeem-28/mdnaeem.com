@@ -4,6 +4,8 @@ description: "Two agent skills for Claude Code. One turns notes into a sketchnot
 url: https://mdnaeem.com/skills/
 ---
 
+[Back to home](https://mdnaeem.com/#ai)
+
 # Agent skills I made for my own work
 
 An agent skill is a folder of instructions and scripts. Your AI agent reads it and does one job the same way every time. I built these two for my own notes and reels.
