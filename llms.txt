@@ -1,0 +1,36 @@
+# Md Naeem
+
+> I am Md Naeem, a Product and UI/UX Designer in Barishal, Bangladesh. I design everyday services: paying a bill, seeing a doctor and running a shop route.
+
+Open to full-time work. Email: mnaeem.ui3@gmail.com. Phone and WhatsApp: +880 1798 326994.
+
+## Case studies
+
+- [Hospital appointment system, UI/UX case study by Md Naeem](https://mdnaeem.com/work/government-hospital-appointment/index.md): A system that tells outpatients when to come and how many people are ahead. A UI/UX case study for government hospitals in Bangladesh.
+- [Electricity bill kiosk, UI/UX case study by Md Naeem](https://mdnaeem.com/work/electricity-bill-kiosk/index.md): A kiosk that takes cash, card and QR for electricity bills at any hour. A UI/UX case study with ten interviews and a test with five bill payers.
+- [Byabsayik Khata sales app, UI/UX case study by Md Naeem](https://mdnaeem.com/work/byabsayik-khata/index.md): An app that keeps orders, stock and dues in one place and works without internet. A UI/UX case study from Bangladesh by Md Naeem.
+- [GoZayaan hotel booking redesign, UI/UX case study](https://mdnaeem.com/work/gozayaan-hotel-booking/index.md): A team redesign of hotel booking in the GoZayaan app with fewer steps and clear prices. A UI/UX case study by Md Naeem and his team.
+
+## About and videos
+
+- [Md Naeem, Product and UI/UX Designer in Bangladesh](https://mdnaeem.com/index.md): I am Md Naeem, a Product and UI/UX Designer in Barishal, Bangladesh. I design everyday services: paying a bill, seeing a doctor and running a shop route.
+- [About Md Naeem, Product and UI/UX Designer in Barishal](https://mdnaeem.com/about/index.md): Md Naeem is a Product and UI/UX Designer in Barishal, Bangladesh. See his experience, skills, recognition and certificates.
+- [UX laws and heuristics in short videos by Md Naeem](https://mdnaeem.com/videos/index.md): Short Bangla videos on UX laws and usability heuristics. Each one takes an everyday problem and gives one tip to try.
+- [Agent skills for notes and reels by Md Naeem](https://mdnaeem.com/skills/index.md): Two agent skills for Claude Code. One turns notes into a sketchnote with whole Bangla letters. One builds a short explainer reel from a settings file.
+
+## Articles
+
+- [Blog on UX and product design by Md Naeem](https://mdnaeem.com/blog/index.md): Articles by Md Naeem on what he sees in the field in Bangladesh and what it means for a product.
+- [Neglected Trees Bear No Fruit. Neglected Products Lose Users.](https://mdnaeem.com/blog/neglected-trees-bear-no-fruit-neglected/index.md): What an old coconut gardener taught me about retention, tech debt and survival in digital products.
+- [Problems Are the Seeds of Growth, an article by Md Naeem](https://mdnaeem.com/blog/problems-are-the-seeds-of-growth/index.md): Every business starts as one small problem. Each solution brings the next problem with it.
+- [The Cost of Waiting in Public Healthcare in Bangladesh](https://mdnaeem.com/blog/the-cost-of-waiting-why-complaints/index.md): I stood in a hospital queue for hours while I was sick. This is where my hospital project began.
+
+## Profiles
+
+- [LinkedIn](https://www.linkedin.com/in/mdnaeem28)
+- [Behance](https://www.behance.net/mdnaeem_28)
+- [GitHub](https://github.com/mdnaeem-28)
+- [Substack](https://mdnaeem28.substack.com)
+- [Instagram](https://www.instagram.com/mdnaeem28)
+- [Facebook](https://www.facebook.com/mdnaeem.30)
+- [X](https://x.com/Mdnaeem_28)
