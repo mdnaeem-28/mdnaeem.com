@@ -34,6 +34,14 @@ The film has no sound. The words are on the screen.
 
 A sales rep visits 50 to 80 shops a day on a motorbike. After 8 PM the rep writes a summary of 20 to 50 order slips by hand and each slip can hold 15 or more items. That takes 30 minutes to an hour. The dealer often has no record of stock or dues at all.
 
+## The business goal
+
+The goal for the owner is fewer mistakes in the accounts. A summary copied by hand at night can miss a slip or add a number wrong.
+
+So I am not counting finished screens as success. I want the sales rep to stop writing the summary by hand. The app builds it from the orders already saved during the day.
+
+I do not know yet how many mistakes happen today. I will ask people in each role about the last one before I test. Without that number I cannot say the app reduced anything.
+
 ## Three jobs and sometimes one person
 
 Who What opens first
